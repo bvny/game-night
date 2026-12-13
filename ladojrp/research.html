@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+
+<title>LADOJRP Playerbase Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1f8; --surface:#ffffff; --surface2:#efe9f7; --ink:#1d1428; --muted:#5f5470;
+  --line:#ddd3ea; --purple:#2a173f; --purple2:#3b2058; --orange:#f2762e; --coral:#ff5a5f; --gold:#f2b33d;
+  --good:#177a4c; --warn:#9a6200; --bad:#b42318; --chip:#f6e8ff;
+  --shadow:0 10px 30px rgba(42,23,63,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#120b1d;--surface:#1e1430;--surface2:#281b40;--ink:#f5effc;--muted:#c2b3d8;--line:#3d2c5c;--chip:#33204f;--shadow:0 10px 30px rgba(0,0,0,.35);--good:#5fd598;--warn:#ffcf6b;--bad:#ff8a80}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0}
+a{color:var(--orange);text-underline-offset:3px}
+button{font:inherit;min-height:40px;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 64px}
+/* hero */
+.hero{background:linear-gradient(160deg,#160b26 0%,#2a173f 52%,#57204a 82%,#8a2f2b 100%);color:#fff;padding:34px 0 0;overflow:hidden}
+.hero .wrap{padding-bottom:0}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.hero h1{font-size:clamp(32px,6vw,58px);font-weight:900;max-width:16ch;margin:12px 0 14px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.lede{max-width:68ch;color:#eadff7;font-size:17px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.pill{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;font-size:13px;color:#fff;background:rgba(255,255,255,.08)}
+.pill strong{color:var(--gold)}
+.sunset{height:8px;background:linear-gradient(90deg,var(--gold),var(--orange),var(--coral),#8e44ad)}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+nav.toc a{flex:0 0 auto;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:9px 12px;border-radius:999px;min-height:40px;display:flex;align-items:center}
+nav.toc a:hover{background:var(--surface2)}
+section{padding-top:42px}
+.sec-head{max-width:72ch;margin-bottom:18px}
+.sec-head h2{font-size:clamp(24px,4vw,36px);font-weight:800;margin:6px 0 8px}
+.sec-head p{color:var(--muted);margin:0}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}}
+/* verdict + alert */
+.verdict{border-left:6px solid var(--gold)}
+.verdict p{font-size:18px;margin:0}
+.alert{background:linear-gradient(135deg,#3a1020,#571c2b);color:#ffe9e6;border:1px solid #8a3346;border-radius:18px;padding:20px}
+.alert h3{color:#ffb3ab;font-size:20px;margin-bottom:8px}
+.alert p{margin:0 0 8px}.alert p:last-child{margin:0}
+/* summary list */
+.summary{counter-reset:s;display:grid;gap:12px}
+.sum-item{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.sum-item::before{counter-increment:s;content:counter(s);font-family:Archivo;font-weight:900;font-size:20px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--purple);color:var(--gold)}
+.sum-item p{margin:0}.sum-item strong{color:inherit}
+.src{font-size:12.5px;color:var(--muted);white-space:nowrap}
+/* stats + bars */
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat .num{font-family:Archivo;font-weight:900;font-size:34px;line-height:1}
+.stat .lab{font-weight:600;margin-top:6px}
+.stat .note{color:var(--muted);font-size:13.5px;margin-top:4px}
+.neg{color:var(--coral)} .pos{color:var(--good)}
+.bar-row{display:grid;grid-template-columns:170px 1fr 64px;gap:12px;align-items:center;margin:12px 0}
+.bar-track{height:16px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--orange),var(--coral))}
+.bar-val{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right}
+@media(max-width:560px){.bar-row{grid-template-columns:1fr 56px}.bar-track{grid-column:1/-1;order:3}}
+.caveat{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin-top:14px}
+/* mechanisms */
+.mech h3{font-size:17px;margin-bottom:6px}
+.mech p{margin:0;color:var(--muted);font-size:15px}
+.mech .tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);font-weight:600;margin-bottom:8px}
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:600}
+.filters button[aria-pressed="true"]{background:var(--purple);color:#fff;border-color:var(--purple)}
+/* hypotheses */
+.hyp{display:grid;grid-template-columns:52px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.hyp .rank{font-family:"IBM Plex Mono",monospace;font-weight:600;background:var(--chip);border-radius:10px;height:40px;display:grid;place-items:center}
+.hyp h3{font-size:16.5px}
+.conf{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:2px}
+.conf.high{background:#ffe3d3;color:#8a3a00}.conf.medhigh{background:#fff0c2;color:#7a5200}.conf.med{background:var(--surface2);color:var(--muted)}.conf.lowmed{background:var(--surface2);color:var(--muted)}
+@media(prefers-color-scheme:dark){.conf.high{background:#5a2c10;color:#ffb37a}.conf.medhigh{background:#54400a;color:#ffcf6b}}
+.hyp .test{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:640px){.hyp .test{grid-template-columns:1fr}}
+.test div{border-radius:12px;padding:10px 12px;font-size:14px}
+.test .yes{background:color-mix(in srgb,var(--good) 12%,var(--surface))}
+.test .no{background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.test b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+/* checklist */
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 18px;margin-bottom:10px}
+summary{font-family:Archivo;font-weight:700;font-size:17px;padding:12px 0;cursor:pointer;min-height:44px}
+.check{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.check li{padding-left:30px;position:relative;color:var(--muted)}
+.check li::before{content:"";position:absolute;left:2px;top:4px;width:16px;height:16px;border:2px solid var(--orange);border-radius:5px}
+.check li strong{color:var(--ink)}
+/* tables as cards */
+.rows{display:grid;gap:10px}
+.rowcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.rowcard h3{font-size:16.5px;margin-bottom:6px}
+.rowcard p{margin:0;color:var(--muted);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.meta span{font-size:12.5px;background:var(--surface2);border-radius:999px;padding:4px 10px;font-weight:600}
+.impact-high{color:var(--good)} .impact-med{color:var(--warn)} .impact-low{color:var(--muted)} .impact-stop{color:var(--bad)}
+/* drafts */
+.draft{background:var(--purple);color:#f3eafd;border-radius:18px;padding:20px}
+.draft h3{color:var(--gold);margin-bottom:10px}
+.draft blockquote{margin:0;white-space:pre-wrap;font-size:15.5px}
+.copy{margin-top:14px;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700}
+.copy:active{transform:translateY(1px)}
+/* roadmap */
+.phase{display:grid;grid-template-columns:110px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+@media(max-width:560px){.phase{grid-template-columns:1fr}}
+.phase .when{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--orange)}
+.phase h3{margin-bottom:6px}.phase p{margin:0;color:var(--muted)}
+.gate{margin-top:10px;font-size:14px;background:var(--surface2);border-radius:10px;padding:9px 12px}
+.metrics{display:flex;flex-wrap:wrap;gap:8px}
+.metrics span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600}
+.dont{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.dont li{padding-left:28px;position:relative}
+.dont li::before{content:"✕";position:absolute;left:2px;color:var(--coral);font-weight:800}
+.sources{columns:2;column-gap:32px;font-size:14px;padding-left:20px}
+@media(max-width:700px){.sources{columns:1}}
+.sources li{margin-bottom:7px;break-inside:avoid;word-break:break-word}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:48px;padding-top:18px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted);margin-top:14px}
+.legend b{color:var(--ink)}
+[hidden]{display:none!important}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style id="bg-restyle">
+:root,:root[data-theme]{--bg:#F3E6CF!important;--surface:#FFFFFF!important;--surface2:#FBF4E6!important;--ink:#24160F!important;--muted:#7A6656!important;
+  --line:#E2D2B6!important;--purple:#24160F!important;--purple2:#3A2619!important;--orange:#C8321F!important;--coral:#C8321F!important;--gold:#F2B532!important;
+  --good:#3E8E5A!important;--warn:#9A6200!important;--bad:#C8321F!important;--chip:#FFF3D6!important;--shadow:4px 4px 0 #24160F!important;color-scheme:light}
+:root[data-theme="dark"]{--bg:#1F1713!important;--surface:#352820!important;--surface2:#2B201A!important;--ink:#F1E4CC!important;--muted:#B9A189!important;
+  --line:#4A382C!important;--purple:#120C09!important;--purple2:#2B201A!important;--orange:#E0533B!important;--coral:#E0533B!important;--chip:#3D2C17!important;
+  --good:#4FA86E!important;--warn:#F2B532!important;--bad:#E0533B!important;--shadow:4px 4px 0 #0A0604!important;color-scheme:dark}
+body{font-family:'Outfit',system-ui,sans-serif!important;font-size:16.5px}
+h1,h2,h3,summary,.stat .num,.sum-item::before{font-family:'Archivo Black',system-ui,sans-serif!important;font-weight:400!important;letter-spacing:-.01em}
+.eyebrow,.kicker,.tag,.src,.bar-val,.hyp .rank,.phase .when,.mech .tag,code{font-family:'Space Mono',monospace!important}
+.hero{background:#24160F!important;border-bottom:0}
+.hero h1 em{color:#F2B532!important}
+.sunset{height:14px!important;background:repeating-linear-gradient(90deg,#C8321F 0 44px,#F2B532 44px 88px)!important}
+nav.toc{background:var(--bg)!important;backdrop-filter:none!important;border-bottom:3px solid var(--ink)!important}
+nav.toc a{border:2px solid transparent}
+nav.toc a:hover{background:var(--surface2)!important;border-color:var(--ink)}
+.card,.stat,.sum-item,.hyp,.rowcard,details,.phase,.metrics span{border:3px solid var(--ink)!important;border-radius:14px!important;box-shadow:var(--shadow)!important}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .stat,:root[data-theme="dark"] .sum-item,:root[data-theme="dark"] .hyp,:root[data-theme="dark"] .rowcard,:root[data-theme="dark"] details,:root[data-theme="dark"] .phase,:root[data-theme="dark"] .metrics span{border-color:#0F0A07!important}
+.sum-item::before{background:#24160F!important;color:#F2B532!important;border-radius:10px!important}
+.verdict{border-left:10px solid #F2B532!important}
+.alert{background:#4B241D!important;border:3px solid #C8321F!important;box-shadow:4px 4px 0 #24160F;border-radius:14px!important}
+.bar-track{border:2px solid var(--ink);height:18px!important}
+.bar-fill{background:repeating-linear-gradient(45deg,#F2B532 0 10px,#E3A11F 10px 20px)!important}
+.filters button{border:2px solid var(--ink)!important;font-family:'Outfit'!important;font-weight:700!important}
+.filters button[aria-pressed="true"]{background:var(--ink)!important;color:var(--bg)!important}
+.conf.high{background:#F8D9D3!important;color:#7a1f10!important}.conf.medhigh{background:#FFF3D6!important;color:#7a5200!important}
+:root[data-theme="dark"] .conf.high{background:#4B241D!important;color:#FFB4A3!important}:root[data-theme="dark"] .conf.medhigh{background:#3D2C17!important;color:#F2B532!important}
+.draft{background:#24160F!important;border:3px solid #24160F;box-shadow:4px 4px 0 #C8321F}
+.copy{background:#C8321F!important;border:2px solid #F3E6CF!important;font-family:'Outfit'!important}
+a{color:var(--orange)!important}
+.hero .pill{border-color:rgba(243,230,207,.35)!important}
+</style>
+<script>
+// links to other sites open in a new tab; # links scroll inside this page
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+  if(h&&h.charAt(0)==='#'){e.preventDefault();var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView({behavior:'smooth'});}
+  else if(h&&/^https?:/.test(h)){a.target='_blank';a.rel='noopener noreferrer';}});
+</script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">LADOJRP · Research report · 11 December 2026</div>
+    <h1>Why the city got quieter, and how to <em>win people back</em></h1>
+    <p class="lede">Why FiveM roleplay communities lose their playerbase, how LADOJRP can find its own specific causes, and how to bring former players back and grow the current base. Research and planning only: nothing here is approval to change the live server. Each change needs separate Executive approval, testing, and a revert plan.</p>
+    <div class="hero-meta">
+      <span class="pill">Current position: <strong>~15 concurrent</strong></span>
+      <span class="pill">Systems built for a <strong>larger population</strong></span>
+      <span class="pill">Survey results: <strong>not yet available, not invented here</strong></span>
+    </div>
+    <div class="legend" style="color:#d9c9ef;margin:0 0 26px">
+      <span><b style="color:#fff">Evidence</b> = sourced fact</span>
+      <span><b style="color:#fff">Recommendation</b> = judgement applied to LADOJRP</span>
+      <span><b style="color:#fff">Speculation</b> = plausible, unproven until your data tests it</span>
+    </div>
+  </div>
+  <div class="sunset"></div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+  <a href="#summary">Summary</a><a href="#market">Market</a><a href="#why">Why players leave</a>
+  <a href="#diagnosis">Diagnosis</a><a href="#audit">Data audit</a><a href="#winback">Win-back</a>
+  <a href="#proposals">Proposals scored</a><a href="#roadmap">Roadmap</a><a href="#sources">Sources</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="summary">
+  <div class="sec-head"><div class="kicker">Start here</div><h2>The short answer</h2></div>
+  <div class="card verdict" style="margin-bottom:14px">
+    <p><strong>Do not start with features. Start with diagnosis.</strong> The most likely story is a low-population death spiral interacting with systems designed for a bigger city. Bureaucracy, grind and paperwork that were tolerable at 60 to 100 concurrent become punishing at 15, because the social payoff that compensated for them has gone. That is a hypothesis to test, ranked first below, not a proven diagnosis.</p>
+  </div>
+  <div class="alert" role="note" style="margin-bottom:18px">
+    <h3>⚠ Legal and platform red flag: casino and chance mechanics</h3>
+    <p>The current Creator Platform License Agreement (rewritten 12 Jan 2026, last updated 10 Sept 2026) prohibits, in §3.1: cash-out or real-money gambling; offering or selling loot boxes, gacha, random drawings or sweepstakes for real money <strong>or in-game virtual currency</strong>; selling in-game currency for real money; selling Rockstar-made items; brand servers; in-game ads or sponsorships; and crypto. Tebex is the only permitted payment route. <span class="src" style="color:#ffb3ab">[6][7][8]</span></p>
+    <p>A virtual-currency casino is therefore at best ambiguous and at worst prohibited. Do not build one, and do not run prize draws or raffles for in-game or real rewards, without written clarity from Rockstar or Cfx.re. The same caution applies to any "spin to win" survey incentive. A guaranteed, single-use survey thank-you (your 20k code) is a different mechanic from a random draw, but still check it against current terms before launch.</p>
+  </div>
+  <div class="summary">
+    <div class="sum-item"><p><strong>The market has not died; it has concentrated, and very recently been hit by GTA VI.</strong> GTA VI launched 19 November 2026 on PS5 and Xbox only, with no PC version or RP announced. In the 22 days after launch, FiveM players overall were down 6% versus the prior week, but English-language servers were down 15% (20,399/day versus 23,901), and GTA V Twitch viewers were down 56%. That is a real headwind, but it cannot explain a long-term fall to ~15 concurrent on its own, and most players stayed because GTA VI offers no RP to move to. <span class="src">rplist.gg [1]</span></p></div>
+    <div class="sum-item"><p><strong>Concentration is the structural story.</strong> The top 100 FiveM servers hold ~45% of everyone online; another snapshot found 0.7% of live servers (100+ players) holding 55.5% of players while 80.7% sat empty. A 15-player server is not competing with "FiveM". It is competing for a niche against a few very visible cities and thousands of near-empty ones. A smaller-but-healthy, predictable-peak community is a legitimate strategy. <span class="src">rplist.gg [2] · vicehub.info [3]</span></p></div>
+    <div class="sum-item"><p><strong>The likely mechanism is the death spiral.</strong> Fewer people means fewer chance encounters, unstaffed departments, empty jobs and businesses. Sessions feel quiet, so people log in less or only at peak, off-peak empties further, a newcomer's first impression is an empty city, they do not return, and friend groups drift away together.</p></div>
+    <div class="sum-item"><p><strong>Sequence matters: diagnose (2 to 3 weeks), stabilise the first hour and peak hours, reactivate, then grow.</strong> Adding XP, a casino or minigames to a leaky funnel mostly gives the existing 15 people more to do alone. Retention research separates D1 (onboarding and first win), D7 (habit and core loop) and D30 (depth and social) failures. Fix the window that is actually broken. <span class="src">heroiclabs.com [4] · appfollow.io [5]</span></p></div>
+    <div class="sum-item"><p><strong>Win-back works when it is segmented, specific and social, not a mass ping.</strong> Segment by reason for leaving and recency, match the offer to the reason, and judge success by who stays, not who clicks. Personal outreach from a known name beats @everyone. <span class="src">[9][10]</span></p></div>
+    <div class="sum-item"><p><strong>Your strongest assets are the ones money cannot buy quickly:</strong> longevity, identity, existing characters, assets and history, and a core who stayed. Protect them: no global unban, no economy wipe without overwhelming evidence, no rewarding absence more than loyalty, and no public language of decline. Position everything as "help shape the next chapter".</p></div>
+  </div>
+</section>
+
+<section id="market">
+  <div class="sec-head"><div class="kicker">1 · Market and context, 2025 to 2026</div>
+  <h2>What is actually happening out there</h2>
+  <p>GTA VI launched 19 Nov 2026 on PS5 and Xbox Series X|S after two delays (2 May 2025 to 26 May 2026; 6 Nov 2025 to 19 Nov 2026), with no PC version announced and no online or RP mode. The long "waiting for GTA VI" freeze is over. The near-term effect is attention and viewership diversion, not a competing RP platform. A PC or RP successor, if it comes, is undated: GTA V took about 19 months from console to PC, RDR2 about a year. Plan on GTA V and FiveM for the foreseeable future; do not promise a GTA VI move. <span class="src">[1][11][12]</span></p></div>
+
+  <div class="grid g4">
+    <div class="stat"><div class="num">128,284</div><div class="lab">Average FiveM concurrent</div><div class="note">11 Nov to 10 Dec 2026, peak 215,921 on 15 Nov. Busiest hour 20:00 UTC, quietest 09:00 UTC, Sunday busiest. <span class="src">rplist.gg [2]</span></div></div>
+    <div class="stat"><div class="num">21,373</div><div class="lab">English-language average</div><div class="note">17% share, down 22% versus the prior period, the steepest fall among major languages. Portuguese (largest, 22%) was flat. <span class="src">rplist.gg [2]</span></div></div>
+    <div class="stat"><div class="num neg">−15%</div><div class="lab">English servers after GTA VI</div><div class="note">22 days after launch versus the prior 7 days. All FiveM was down 6%. <span class="src">rplist.gg [1]</span></div></div>
+    <div class="stat"><div class="num neg">−56%</div><div class="lab">GTA V Twitch viewers</div><div class="note">76,052 down to 33,417, while servers streamed barely changed (890 to 858/day). Streamers kept playing to smaller audiences; discovery via Twitch got harder. <span class="src">rplist.gg [1]</span></div></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin-bottom:4px">The post-GTA VI drop, by audience</h3>
+    <p style="color:var(--muted);margin:0">Change in the 22 days after GTA VI launch versus the prior 7 days. <span class="src">rplist.gg [1]</span></p>
+    <div class="bar-row"><span>All FiveM players</span><div class="bar-track"><div class="bar-fill" style="width:11%"></div></div><span class="bar-val">−6%</span></div>
+    <div class="bar-row"><span>English-language servers</span><div class="bar-track"><div class="bar-fill" style="width:27%"></div></div><span class="bar-val">−15%</span></div>
+    <div class="bar-row"><span>GTA V Twitch viewers</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">−56%</span></div>
+    <div class="bar-row"><span>Servers streamed per day</span><div class="bar-track"><div class="bar-fill" style="width:6%"></div></div><span class="bar-val">890→858</span></div>
+    <p class="caveat"><strong>Caveat:</strong> no official Cfx.re or Rockstar population time series is published. All counts here are third-party counts of the public server list, taken every 10 minutes by rplist. Private and unlisted servers are excluded and locale is self-declared. Treat percentages as directional.</p>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card mech"><span class="tag">Concentration</span><h3>A few cities hold almost everyone</h3>
+      <p>Top 10 servers hold about 11% of players, top 100 about 45% <span class="src">rplist.gg [2]</span>. A ViceHub snapshot found 25,188 of 31,211 live servers empty (80.7%), with 204 servers of 100+ players holding 55.5% of everyone online <span class="src">vicehub.info [3]</span>. Snapshots vary by hour and region; the direction, extreme concentration, is consistent across sources.</p></div>
+    <div class="card mech"><span class="tag">NoPixel effect</span><h3>The spectacle tier you cannot, and need not, match</h3>
+      <p>Rockstar announced nopixel V on 1 Sept 2026: invite-only closed beta from 8 Sept 2026 via the Rockstar Games Launcher, not the public FiveM client, with Twitch Drops <span class="src">rockstargames.com [13]</span>. NoPixel remains the most-watched GTA RP city (30-day average about 5,307 Twitch viewers) even after a roughly 50% post-GTA VI viewer fall <span class="src">[1][2]</span>. Its inaccessibility is your opening: players who want to <em>play</em> serious RP tonight, not watch it or wait for an invite, need accessible cities. That is a positive, honest pitch.</p></div>
+    <div class="card mech"><span class="tag">Check this week</span><h3>Steam decoupling may be turning returners away</h3>
+      <p>On 4 Nov 2026 Cfx.re retired <code>steam_webApiKey</code>; servers needing Steam IDs must run FXServer 38004 or later and use <code>sv_enforceSteamAuth</code>, and FiveM no longer runs through the Steam client <span class="src">[16]</span>. This explains absurd "FiveM Steam players collapsed to ~350" headlines: a measurement artefact, not a population collapse. If you enforce Steam IDs in scripts without the new variable, returning players may be turned away without ever seeing a link prompt. A silent win-back killer worth auditing this week.</p></div>
+    <div class="card mech"><span class="tag">Platform changes</span><h3>Listing, Enhanced, and stale monetisation guides</h3>
+      <p>Server-list default order is by applied Upvotes (paid via Cfx Portal), not players <span class="src">support.cfx.re [17]</span>. Since 21 Oct 2026, listing name, description, tags, language, images and Discord link come from the Cfx Portal, not server.cfg, so verify your Portal listing is accurate and compelling <span class="src">[18]</span>. FiveM for GTA V Enhanced entered early access 21 July 2026 as a separate client and server with no Legacy cross-play; splitting a 15-player base across Legacy and Enhanced would be self-harm <span class="src">[14][15]</span>. The Creator PLA was rewritten 12 Jan 2026, so pre-2026 monetisation guides are stale <span class="src">[6][7][8]</span>.</p></div>
+  </div>
+  <p class="caveat" style="margin-top:14px">GTA V is a 2013 game and its RP novelty peak (NoPixel 3.0, 2021) is long past; audience fatigue, drama and mechanics bloat were already fragmenting viewership in 2022 to 2023 <span class="src">[19]</span>. Competition now is less "another RP server" and more GTA VI single-player, nopixel V as a spectator product, other live games competing for the same evening hours, and real life. <em>Speculation to test locally:</em> English-speaking RP may be ageing with its cohort, with veterans who have jobs and families and less tolerance for grind and paperwork. Your survey age and tenure mix and session-length data can test this; public data cannot prove it for LADOJRP.</p>
+</section>
+
+<section id="why">
+  <div class="sec-head"><div class="kicker">2 · Evidence</div><h2>Why RP servers lose players</h2>
+  <p>No study measures LADOJRP. These mechanisms are evidenced in FiveM operator accounts, Minecraft and MMO communities, and retention research. Treat each as a candidate cause, not a verdict.</p></div>
+  <div class="grid g3">
+    <div class="card mech"><span class="tag">Critical mass</span><h3>Low-population death spiral</h3><p>RP value is other people. Minecraft operator guidance is blunt: "An empty server puts people off. Concentrate players into the same times. Better 10 players at once than 30 over the whole day who never meet" <span class="src">[20]</span>. Players are far more likely to leave if they join when empty <span class="src">[21]</span>. Below critical mass, every other problem (no police, no criminals, no customers, no medics) is amplified.</p></div>
+    <div class="card mech"><span class="tag">First session</span><h3>Time-to-fun failure</h3><p>D1 failure means onboarding or expectation mismatch; D7 means habit and core loop; D30 means depth and LiveOps <span class="src">[4][5]</span>. FiveM accounts agree churn is "usually decided in the first session": lost, waiting for whitelist or job, lag, an unfriendly encounter <span class="src">[23]</span>. Allowlist barriers filter for commitment but tax exactly the curious newcomers a small server needs <span class="src">[20]</span>.</p></div>
+    <div class="card mech"><span class="tag">Social glue</span><h3>Friends retain, and friends leave together</h3><p>In logs of 51,104 MMORPG players, achievement predicted retention early, but social features became most predictive at max level, and number of friends predicted longevity throughout <span class="src">[24]</span>. Guild and friend systems both lengthened retention in a 1,204-user study, guild stronger <span class="src">[25]</span>. When a friendship group, gang, department shift or streamer leaves, their contacts' reason to log in leaves too <span class="src">[22]</span>.</p></div>
+    <div class="card mech"><span class="tag">Trust</span><h3>Bureaucracy, rules and perceived favouritism</h3><p>Operator accounts cite favouritism complaints, slow tickets and staff leaving <span class="src">[22]</span>; "one toxic group or one unfair staff member can empty a server" <span class="src">[23]</span>. Perceived favouritism matters as much as actual favouritism: opaque decisions and slow appeals read as clique protection. Clique closure then stops newcomers forming the ties that retain people.</p></div>
+    <div class="card mech"><span class="tag">Economy</span><h3>Grind, inflation, deflation</h3><p>Virtual economies need faucets (sources) balanced by sinks. Open-ended faucets with non-scaling sinks mean inflation and dead goals; nothing being affordable is equally churn-driving <span class="src">[26][23]</span>. At low population the player-to-player economy thins out, so NPC faucets, sinks and prices calibrated for a busy city misfire in both directions.</p></div>
+    <div class="card mech"><span class="tag">Cadence</span><h3>Content drought, and rituals over volume</h3><p>D30 failure is "nothing new to reach for" <span class="src">[4]</span>. But cadence beats volume: predictable rituals, such as a weekly event at the same time, create return reasons that do not depend on notifications people mute <span class="src">[27]</span>. Irregular big updates followed by silence train players to check in rarely.</p></div>
+    <div class="card mech"><span class="tag">Performance</span><h3>Lag and bugs churn quietly</h3><p>"They rarely complain; they just do not come back" <span class="src">[23]</span>. First-five-minutes lag is fatal for newcomers with no loyalty banked <span class="src">[20]</span>.</p></div>
+    <div class="card mech"><span class="tag">Role balance</span><h3>Downtime at low population</h3><p>Police, criminal and civilian ecosystems need minimum viable numbers of each. Too few police and crime has no consequence, or the two on-duty officers become a bottleneck. Too much jail time turns a 90-minute session into 40 minutes of waiting. Paperwork and training pipelines designed for dozens produce vacancies at 15.</p></div>
+    <div class="card mech"><span class="tag">Identity</span><h3>Drift in either direction</h3><p>Too hardcore (application, grind, strict enforcement, long jail) shrinks the funnel. Too casual ("100k or die", no consequences) destroys the serious-RP differentiation and alienates the core who stayed <em>for</em> the standards. Either drift, unannounced, reads as betrayal to someone.</p></div>
+    <div class="card mech"><span class="tag">Life stage</span><h3>The cohort grows up</h3><p>Long-established communities age: school to work to family reduces hours and tolerance for scheduled obligations such as meetings, activity quotas and evals. Streamer departure removes both a player and a discovery channel, especially now that GTA V Twitch audiences have halved <span class="src">[1]</span>.</p></div>
+    <div class="card mech"><span class="tag">Resets</span><h3>Wipes and ban waves are never free</h3><p>Wipes reset economies but "cost you players" <span class="src">[23]</span>; wiping without warning or reason drives away the loyal core <span class="src">[22]</span>. Ban waves remove social nodes, not just offenders. Sometimes necessary, never free.</p></div>
+    <div class="card mech"><span class="tag">Volunteers</span><h3>The second death spiral: staff burnout</h3><p>About 1 in 5 volunteer moderators report negative mental-health impact or burnout, and most juggle 3 or more roles in tiny teams <span class="src">[28]</span>. Burnout slows tickets and decisions, trust drops, players churn, and pressure on remaining staff rises.</p></div>
+  </div>
+</section>
+
+<section id="diagnosis">
+  <div class="sec-head"><div class="kicker">3 · Diagnosis for LADOJRP</div><h2>Ranked hypotheses, and how to test each one</h2>
+  <p>Prior probability for a long-established server at ~15 concurrent. Update these with your own data before acting on any of them.</p></div>
+  <div class="filters" role="group" aria-label="Filter hypotheses by confidence">
+    <button data-filter="all" aria-pressed="true">All 12</button>
+    <button data-filter="high" aria-pressed="false">High</button>
+    <button data-filter="medhigh" aria-pressed="false">Medium-high</button>
+    <button data-filter="med" aria-pressed="false">Medium</button>
+    <button data-filter="lowmed" aria-pressed="false">Low-medium</button>
+  </div>
+  <div class="rows" id="hypList"></div>
+</section>
+
+<section id="audit">
+  <div class="sec-head"><div class="kicker">3 · Internal data audit</div><h2>Run this before changing anything</h2>
+  <p>About two weeks, one owner, one spreadsheet. Aggregate where possible, restrict raw player data to those who need it, and do not publish anything that identifies individuals in community updates.</p></div>
+
+  <details open><summary>Population and sessions (txAdmin, player history, server logs)</summary>
+    <ul class="check">
+      <li>Hourly concurrency for the last 6 to 12 months: mean, peak, peak hour, off-peak, weekday versus weekend. Annotate updates, events, ban waves, GTA VI launch (19 Nov 2026), nopixel V beta (8 Sept) and the Steam change (4 Nov).</li>
+      <li>Unique players per day, week and month; new versus returning; session length distribution (median, not just mean).</li>
+      <li>Cohort retention: for each join-week cohort, the share returning at D1, D7 and D30, split by population online at first join (under 5, 5 to 10, 10 to 20, 20+).</li>
+      <li>Time-to-fun: join, character created, first job or interaction or money earned. Sample 30 newcomers manually if this is not logged.</li>
+      <li>Failed joins, disconnect reasons, crash and lag reports per week.</li>
+    </ul></details>
+
+  <details><summary>Funnel: Discord, applications, departments, staff</summary>
+    <ul class="check">
+      <li>Discord joins and leaves, active speakers, channel activity by week, invite source where known.</li>
+      <li>Application funnel: started, submitted, approved, first join, D7 active. Median wait at each step, and rejection reasons.</li>
+      <li>Department funnel: interest, application, training, active duty hours. Roster versus <strong>actually on duty</strong> by hour, and vacancy duration.</li>
+      <li>Staff roster, hours, ticket volume and resolution time, meeting and eval hours, staff exits and stated reasons.</li>
+    </ul></details>
+
+  <details><summary>Economy and gameplay</summary>
+    <ul class="check">
+      <li>Money supply, median and mean balance, wealth concentration (top 10% share), faucets versus sinks per week, and the price of key goals in <strong>hours of typical play</strong>.</li>
+      <li>Job and business activity at current population, property and vehicle ownership rates, and a list of unused systems.</li>
+      <li>Crime and police balance: on-duty officers by hour, arrests, jail time served as a share of session, DOJ case backlog and duration.</li>
+      <li>Ban and appeal data: active bans by age and offence, appeal volume, outcomes and time, repeat-offence rate.</li>
+    </ul></details>
+
+  <details><summary>History correlation</summary>
+    <ul class="check">
+      <li>One timeline: weekly population against updates, events, policy changes, staff and department changes, drama incidents and wipes. Look for step-changes, not just trend. Correlation is not causation; use it to generate interview questions.</li>
+    </ul></details>
+
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card mech"><span class="tag">Trap 1</span><h3>Survivorship bias</h3><p>Surveying only current players measures people who did not leave; satisfaction can rise while churn rises <span class="src">[29]</span>. Your active survey (5 core questions plus economy and dealership module) tells you how to serve the core. The returning-player survey (3 questions) and interviews must carry the "why did you leave" weight.</p></div>
+    <div class="card mech"><span class="tag">Trap 2</span><h3>Non-response and leading questions</h3><p>Compare early versus late responders and chase a small random subsample of non-responders personally. Report response rates and denominators with every result: "80% want X" means little if n=10 of 200 invited. Strip evaluative adjectives, ask behaviour before opinion ("When did you last play? What did you do in your last session?" before "What would bring you back?"), offer "other / prefer not to say", and randomise option order where the tool allows <span class="src">[29]</span>.</p></div>
+    <div class="card mech"><span class="tag">Method</span><h3>Interviews, then triangulate</h3><p>8 to 12 former players, 20 to 30 minutes, not interviewed by someone they clashed with. Sample across segments: recent lapser, long-gone, former department or staff, appeal-eligible, friend-group member. Spine: last session story, what changed, what they play now, what a good evening looks like now, reaction to specific proposed changes (show, do not sell), then "who else should we talk to?" Record themes, not names. A cause is credible when logs, survey and interviews point the same way. Where they conflict, trust behaviour over opinion.</p></div>
+  </div>
+</section>
+
+<section id="winback">
+  <div class="sec-head"><div class="kicker">4 · Winning people back</div><h2>Segmented, specific and social</h2>
+  <p>Reactivation beats cold acquisition because lapsed players already know you, but only if segmented: by recency (recent lapsers need a nudge, long-gone need a reason), by value and role (former department, staff and social nodes are worth personal effort), and above all by reason for leaving. Content-exhausted players need new content and events; progression-blocked players need the block removed; socially drifted players need friends returning; friction-blocked players need to see the specific friction gone <span class="src">[9][10]</span>. Judge by retained returners at D7 and D30 net of incentive cost, not clicks or redemptions, and watch for incentive-only returners <span class="src">[10]</span>. Mass @everyone pings burn the channel for everyone, including current players.</p></div>
+
+  <div class="rows">
+    <div class="rowcard"><h3>Recent lapsers (30 to 90 days)</h3><p>"Here is what is new since you were last in; [event] on [date]." Catch-up guide and confirmation that character and assets are intact.</p><div class="meta"><span>One Discord post + one personal DM from a known name</span><span>No repeat for at least 6 weeks</span></div></div>
+    <div class="rowcard"><h3>Long-gone (6+ months)</h3><p>Next-chapter invitation: identity plus what is simpler now. Fresh-start option or restoration, a buddy or mentor, and a returner evening.</p><div class="meta"><span>Personal outreach via mutual contacts</span><span>One announcement</span></div></div>
+    <div class="rowcard"><h3>Former department and staff</h3><p>Respect for service, a specific role-shaped invitation, and reduced paperwork stated concretely. Ridealong or refresher instead of full retraining, with flexible activity.</p><div class="meta"><span>One-to-one from Exec or department lead</span></div></div>
+    <div class="rowcard"><h3>Friend groups</h3><p>Invite the group, not the individual: a group event or business opportunity, with a group onboarding slot at the peak ritual.</p><div class="meta"><span>Via the group's social node</span></div></div>
+    <div class="rowcard"><h3>Banned and appeal-eligible</h3><p>Case-by-case review, no global unban. Your stated position is evidence-aligned: it protects trust. Clear appeal route, timeframe and criteria.</p><div class="meta"><span>Private and individual</span><span>Never a public list</span></div></div>
+    <div class="rowcard"><h3>Survey returners</h3><p>Thank-you plus what you changed because of their feedback. The 20k code as prepared is guaranteed and single-use; re-check the terms first <span class="src">[6][7]</span>.</p><div class="meta"><span>Close the loop publicly within 2 to 3 weeks</span></div></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card mech"><span class="tag">Returner onboarding</span><h3>Make the first session back a peak session</h3><p>A "welcome back" pack: what changed in 5 bullets, where people gather now, peak hours, who to ask. Check assets and character <em>before</em> they log in to a surprise. Offer a mentor or buddy for the first session, and schedule a returner-friendly event within their first week so they return to a busy city, not an empty off-peak one.</p></div>
+    <div class="card mech"><span class="tag">Risks</span><h3>What win-back can break</h3><p>Rewarding absence over loyalty (give the core the same or better recognition). Economy injection: 20k multiplied by many returners is a faucet, so model it against money supply and consider non-cash alternatives for future rounds. Global unban and the trust collapse among those who stayed. Over-pinging, which causes mutes and leaves. Promising GTA VI or Enhanced moves you cannot deliver.</p></div>
+  </div>
+
+  <h3 style="margin:26px 0 12px;font-size:20px">Drafts you can adapt</h3>
+  <div class="grid g2">
+    <div class="draft"><h3>Discord announcement</h3>
+      <blockquote id="draft1">The Next Chapter of LADOJRP: Help Shape It
+
+LADOJRP has always been built by the people who play here, and the next chapter is no different. Over the coming weeks we are opening up a community review of how the city runs: simpler processes, more rewarding ways to spend your time in Los Santos, and new reasons to gather at peak hours, all while keeping the roleplay standards that make LADOJRP, LADOJRP.
+
+Whether you are in the city every night or have not visited in a while, your experience counts. Share your views in our short community survey [link], join us for [event, date/time] to see what is new, and tell us what you would love to see next.
+
+Your character, your story, your city. Come and help write what happens next.</blockquote>
+      <button class="copy" data-copy="draft1">Copy announcement</button></div>
+    <div class="draft"><h3>Direct outreach (personal, never bulk-identical)</h3>
+      <blockquote id="draft2">Hi [Name], it is [Your Name] from LADOJRP. I was thinking of [specific shared memory / their character / department] and wanted to reach out personally. We are shaping the next chapter of the city right now, simplifying a lot of the processes around [their area], and putting on [specific event, date/time] that I think you would genuinely enjoy.
+
+No pressure at all, and no forms to fill in to come and look around. Your character is still here. If you fancy it, I will be on at [time] and happy to show you what has changed. Either way, thanks for everything you brought to LADOJRP.</blockquote>
+      <button class="copy" data-copy="draft2">Copy outreach draft</button></div>
+  </div>
+</section>
+
+<section id="grow">
+  <div class="sec-head"><div class="kicker">5 · Improving and growing the base</div><h2>Fix conversion before buying reach</h2>
+  <p>Activation, then retention, then acquisition, in that order. Promotion into a leaky first hour wastes money and morale <span class="src">[27]</span>.</p></div>
+  <div class="grid g3">
+    <div class="card mech"><span class="tag">Acquisition</span><h3>Small-server realistic channels</h3><p>Audit the Cfx Portal listing: name, first line of description, tags, locale, banner, Discord link <span class="src">[18]</span>. Consider modest, time-boxed Upvotes only timed to peak-ritual evenings once first-hour fixes land, with a pre-set spend cap and join-to-D7 tracking <span class="src">[17]</span>. Never fake players. Time the referral ask after a great session ("bring one friend to Saturday's event"), not as a quota: friend-referred players arrive with a social tie, the strongest retention predictor <span class="src">[24]</span>. Clips of moments beat server tours; support micro-streamers already in the community before chasing big names <span class="src">[1]</span>. Any paid promotion must respect the PLA ad and sponsorship rules in-game <span class="src">[6][7]</span>.</p></div>
+    <div class="card mech"><span class="tag">First session</span><h3>Meaningful RP within 15 minutes</h3><p>One spawn and hub where people actually are. An in-game guide with 3 starter paths (job, business, department taster). A human greeter or mentor rota at peak. Starter vehicle and money sufficient to participate, not to skip progression. Any application completable in minutes with a same-day decision at peak, or play-first-apply-later for restricted roles. Measure the share of newcomers reaching a first interaction, and D1 and D7 return by join-population.</p></div>
+    <div class="card mech"><span class="tag">Low-pop design</span><h3>Concentrate, do not spread</h3><p>One hub, predictable peak windows, event nights. Pause systems that need crowds and signpost "city is busiest [times]" honestly. Solo jobs and routes should end at shared hubs, player businesses, dispatch and radio chatter, or player-posted contracts. Solo content that keeps people away from each other for hours is anti-RP at 15 concurrent. NPC customers, dispatch and ambient services can keep roles viable off-peak as scaffolding, not replacement, labelled clearly.</p></div>
+    <div class="card mech"><span class="tag">Departments at 15</span><h3>Minimum viable, flexible, low-paperwork</h3><p>Minimum viable rosters, cross-trained and flexible roles, ridealong-first recruitment, on-duty incentives at peak, paperwork capped with templates and a 5-minute target. Jail times that punish the character, not the player's evening, with bail and bail bonds as an RP-generating alternative to downtime, with abuse guardrails.</p></div>
+    <div class="card mech"><span class="tag">Retention loops</span><h3>Progression that fits RP identity</h3><p>Unlock stories and responsibilities (business, rank, property, reputation) more than raw power. Economy sinks people <em>want</em>, such as vehicles, property, customisation and businesses, balancing the faucets <span class="src">[26]</span>. Achievements recognising real RP milestones.</p></div>
+    <div class="card mech"><span class="tag">Governance</span><h3>Transparency and staff sustainability</h3><p>Publish decision logs ("you said, we did or did not, because..."), enforcement consistency stats in aggregate, and appeal timeframes. Cap admin hours per person, rotate event and ticket duty, make meetings async by default with decisions recorded, and treat staff exit interviews as seriously as player ones <span class="src">[28]</span>. Relaxed activity requirements should pair with peak coverage planning rather than pure quotas.</p></div>
+  </div>
+</section>
+
+<section id="proposals">
+  <div class="sec-head"><div class="kicker">5 · Proposal by proposal</div><h2>Your ideas, scored against the evidence</h2>
+  <p>XP bars, daily login rewards and minigame arcades are the most-requested and least sufficient fixes in retention literature. They amplify a working core loop; they do not create one <span class="src">[4][31]</span>. Sequence them after first-hour, peak-ritual and bureaucracy fixes, and test them as experiments.</p></div>
+  <div class="filters" role="group" aria-label="Filter proposals by likely impact">
+    <button data-pfilter="all" aria-pressed="true">All proposals</button>
+    <button data-pfilter="high" aria-pressed="false">High impact</button>
+    <button data-pfilter="med" aria-pressed="false">Medium</button>
+    <button data-pfilter="low" aria-pressed="false">Low / weak</button>
+    <button data-pfilter="stop" aria-pressed="false">Do not proceed</button>
+  </div>
+  <div class="rows" id="propList"></div>
+</section>
+
+<section id="roadmap">
+  <div class="sec-head"><div class="kicker">6 · Measurement and roadmap</div><h2>Four phases, one change at a time</h2>
+  <p>Each experiment needs a hypothesis, a single change, a baseline, at least two weekly cycles, a success metric, a guardrail metric, and stop or revert criteria agreed <em>before</em> launch. With ~15 concurrent the numbers are small: use direction plus qualitative evidence, avoid over-claiming statistical significance, and do not change five things then credit your favourite.</p></div>
+  <div class="rows">
+    <div class="phase"><div class="when">PHASE 0<br>Weeks 1 to 3</div><div><h3>Diagnose</h3><p>Data audit, surveys and staff form, 8 to 12 interviews, Portal listing and Steam-auth config check <span class="src">[16][18]</span>, performance pass.</p><div class="gate"><strong>Gate:</strong> ranked hypotheses updated with evidence; top 3 leaks chosen.</div></div></div>
+    <div class="phase"><div class="when">PHASE 1<br>Weeks 3 to 6</div><div><h3>Stabilise</h3><p>First-hour fixes, one hub, peak ritual launched, paperwork, jail and training simplifications piloted and reversible, greeter rota.</p><div class="gate"><strong>Gate:</strong> newcomer D1 and peak concurrency trend versus baseline.</div></div></div>
+    <div class="phase"><div class="when">PHASE 2<br>Weeks 6 to 10</div><div><h3>Reactivate</h3><p>Segmented win-back tied to a specific event or content beat, returner onboarding, ban-review tranche.</p><div class="gate"><strong>Gate:</strong> returner D7 and D30, not clicks.</div></div></div>
+    <div class="phase"><div class="when">PHASE 3<br>Weeks 10+</div><div><h3>Grow</h3><p>Referral push, clips and streamer support, time-boxed listing visibility, dealership and economy changes as measured experiments.</p><div class="gate"><strong>Gate:</strong> cost per D7-retained newcomer acceptable; core satisfaction guardrails hold.</div></div></div>
+  </div>
+
+  <h3 style="margin:28px 0 10px;font-size:20px">Executive dashboard: one page, weekly</h3>
+  <div class="metrics">
+    <span>Peak and mean concurrency (peak window separately)</span><span>Unique players</span><span>New joins</span>
+    <span>Newcomer D1 / D7</span><span>Returner D7 / D30</span><span>Median session length</span>
+    <span>Share of sessions with 1+ player interaction (sampled)</span><span>On-duty department hours at peak</span>
+    <span>Application funnel and median wait</span><span>Ticket resolution time</span><span>Staff admin hours</span>
+    <span>Money supply and hours-to-key-goal</span><span>Event attendance</span><span>Discord active speakers</span>
+  </div>
+  <p class="caveat"><strong>Guardrails:</strong> core-player satisfaction pulse, incident and appeal rate, staff burnout pulse, economy concentration.</p>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3 style="margin-bottom:10px">What not to do</h3>
+      <ul class="dont">
+        <li>Global unban</li><li>Surprise wipe</li><li>Mass @everyone win-back spam</li>
+        <li>Paid visibility before the first-hour fix</li><li>Splitting across Legacy and Enhanced</li>
+        <li>Promising GTA VI</li><li>Casino or raffles without written platform clarity</li>
+        <li>Selling in-game currency or non-Tebex payment links <span class="src">[6][7]</span></li>
+        <li>Public decline language</li>
+      </ul>
+    </div>
+    <div class="card mech">
+      <span class="tag">Alternative positioning</span>
+      <h3>Smaller but healthy is a real option</h3>
+      <p>For example: "the serious-RP city that respects your time: 25 to 40 at peak, every evening, no grind, no paperwork theatre." That may retain better than chasing 100+ with systems that need 100+. Decide explicitly what "healthy" means (peak, uniques, staff load) and judge against that.</p>
+      <p style="margin-top:10px"><strong>Risks to watch:</strong> identity drift alienating the core; economy injection and inflation; incentive-only returners; staff burnout during the change programme; platform-rule breach on casino, chance mechanics or monetisation; and misreading the GTA VI attention dip as permanent, or the reverse.</p>
+      <p style="margin-top:10px"><strong>Limitations:</strong> public market data is third-party and recent-window; no LADOJRP internal data or survey results were available; retention benchmarks from mobile and MMO contexts transfer imperfectly to voice RP, so use the shapes (D1, D7, D30), not absolute targets <span class="src">[4]</span>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="open">
+  <div class="sec-head"><div class="kicker">Open questions</div><h2>What this research could not verify</h2></div>
+  <div class="card"><ul class="check" style="margin:0">
+    <li><strong>LADOJRP's actual causes.</strong> This requires the data audit plus survey and interview results, which were not available to this research.</li>
+    <li><strong>The live PLA text directly.</strong> Fetching fivem.net/terms was blocked in the research environment; the 10 Sept 2026 version is taken from the official PDF result and two independent secondaries quoting it verbatim <span class="src">[6][7][8]</span>. The Executive Team should read the live terms directly before any monetisation or casino decision.</li>
+    <li><strong>Whether a purely in-fiction, non-monetised casino falls inside PLA §3.1(2).</strong> Sources disagree on a narrow versus broad reading <span class="src">[6]</span>; the conservative position is to seek written clarity.</li>
+    <li><strong>The long-run FiveM population trend</strong> (pre-Oct 2026) from a single consistent counter, and the English-RP decline rate before the GTA VI window.</li>
+    <li><strong>Any GTA VI PC or RP date.</strong> None announced <span class="src">[1][12]</span>.</li>
+  </ul></div>
+</section>
+
+<section id="sources">
+  <div class="sec-head"><div class="kicker">References</div><h2>Sources</h2>
+  <p>All read 11 Dec 2026. Bracketed numbers in the text refer to this list.</p></div>
+  <ol class="sources" id="sourceList"></ol>
+</section>
+
+<footer>
+  LADOJRP playerbase research, 11 December 2026. Research and planning only. Public positioning stays positive throughout: an opportunity to help shape the future of an established community.
+</footer>
+</main>
+
+<script>
+var HYP=[
+["H1","Low-population death spiral plus design-for-scale: departments, economy and procedures assume many more players","high","High","Peak to off-peak ratio extreme; sessions short off-peak; \u201cnothing happening / no one on\u201d dominates survey and interviews; newcomer D1 return far worse when joining below ~10 online","Concurrency stable across hours; newcomers return regardless of population at join"],
+["H2","First-hour friction: application or allowlist, guides, time-to-first-RP, spawn and hub confusion","high","High","Application funnel leaks; median time from join to first meaningful interaction over 30 to 45 minutes; D1 return low","Most newcomers reach RP or a job quickly and return at D7"],
+["H3","Friend-group and key-node churn: departments, gangs, staff and streamers left in clusters","medhigh","Medium-high","Cohort exits cluster by date and group; Discord departures cluster; interviews name \u201cmy people left\u201d","Exits are diffuse, individual and gradual"],
+["H4","Bureaucracy and time tax: paperwork, training, meetings, evals, jail and DOJ process exceeding the fun at current population","medhigh","Medium-high","Staff and department survey flags hours; application-to-active conversion low; jail and downtime share of sessions high","Paperwork hours low; applicants convert fast"],
+["H5","Economy mis-calibration: grind too slow, or money meaningless, with goals unreachable or uninspiring","med","Medium","Wealth concentrated; median hours-to-car or property extreme or trivial; sinks unused","Healthy spread; goals achieved at a satisfying pace"],
+["H6","Trust, favouritism and clique perception","med","Medium","Ticket and appeal themes; survey free-text; uneven enforcement stats","Complaints rare, appeals fast, decisions explained"],
+["H7","Content and cadence drought, with no predictable peak ritual","med","Medium","Population spikes only on update and event days and decays fast; long gaps in the changelog","Steady return rhythm independent of events"],
+["H8","Market headwinds: GTA VI, English RP decline, Twitch discovery collapse","med","Medium recent, low as sole long-term cause","Decline steepened after Sept to Nov 2026 in line with English servers down 15% to 22% [1][2]","Decline long predates 2026, or far exceeds the market rate"],
+["H9","Performance, bugs and access breakage, including the Steam-auth change [16] and Enhanced confusion","med","Medium, cheap to check","Crash and lag reports; failed-join logs; returners blocked by linking","Clean logs, fast loads, no failed joins"],
+["H10","Identity drift and standards mismatch: too hardcore for the funnel, or relaxed so the core feels unmoored","med","Medium","Polarised survey responses by tenure; core versus newcomer wants conflict","Broad agreement on identity"],
+["H11","Life-stage churn: cohort ageing, less free time","med","Medium","Tenure and age mix; \u201cno time\u201d dominates exit reasons; weekend-only pattern","Leavers mostly new or young, citing fixable friction"],
+["H12","Ban and appeal overhang: historical bans removing returnable social nodes","lowmed","Low-medium","Large appeal-eligible pool with old, minor offences; groups split by one ban","Ban pool small, recent or serious"]
+];
+var PROP=[
+["In-game guides and starter paths","high","High (D1)","Low to medium effort, low risk","Time-to-first-RP; newcomer D1 and D7"],
+["Simplified police recruitment and ridealongs; less paperwork","high","High","Low effort. Risk: standards perception, mitigate with supervised probation","Application-to-active; on-duty hours at peak"],
+["Shorter jail plus bail and bonds","high","High (downtime)","Low to medium effort. Risk: crime consequence too weak","Jail share of session; repeat-offence rate; police and criminal satisfaction"],
+["Simplified DOJ; simpler staff recruitment and training; relaxed activity requirements; review meetings and evals","high","High (staff sustainability [28])","Low effort. Risk: accountability gaps, so keep the audit trail and cut ceremony","Staff hours on admin versus in-city; ticket time; staff retention"],
+["Solo-friendly low-population activities that funnel into social interaction","high","High if funnelled, negative if isolating","Medium effort. Risk: solo grinding replaces RP","Off-peak session length; interactions per session"],
+["Weekly themed events and a peak ritual","high","High","Low to medium effort (rota). Risk: organiser burnout, so rotate and template","Peak concurrency; event-to-D7 return"],
+["Transparency and community input","high","High (trust)","Low effort. Risk: consultation fatigue if nothing visibly changes","Survey response; trust items; ticket themes"],
+["Larger lore-friendly dealership; accessible vehicle and property ownership","med","Medium-high","Medium effort. Poll interest is a lead, not proof: test with the survey and price-in-hours. Risk: inflation and sink imbalance; lore-friendly only for IP [30]","Goal achievement rate; sink volume; D30"],
+["Higher earnings and less grind","med","Medium, only with matched sinks and prices [26]","Low effort. Risk: inflation, goal devaluation, core resentment","Hours-to-goal; money supply; wealth spread"],
+["Simplified drug and crafting systems","med","Medium","Medium effort. Risk: crime loop too easy or too solo","Crime RP interactions; police engagement"],
+["Case-by-case ban review, no global unban","med","Medium (social nodes)","Low to medium effort. Risk: trust, if criteria are opaque","Appeal outcomes; returner D30; incident rate"],
+["Achievements and daily challenges","low","Medium-low","Medium effort. Matched-to-KPI mechanics can lift frequency [31], but daily FOMO can punish casual and life-stage players: prefer weekly and opt-in. Risk: chore feeling, gaming the system","Return frequency; challenge-to-session conversion"],
+["XP and levelling","low","Medium-low","Medium to high effort. Helps early achievement [24] but weak alone; overjustification risk if it replaces intrinsic RP [31]. Risk: grind-ification, identity drift","D7 and D30 by cohort, not XP earned"],
+["Arcade minigames","low","Low-medium as hub social glue, weak as a standalone draw","Medium effort. Risk: development sink; empty minigames signal decline","Hub dwell and interactions, not plays alone"],
+["Zombie and alternative modes","low","Low for core RP retention; possible event-night novelty","High effort. Risk: splits 15 players, identity drift, maintenance","Event attendance and main-city D7 afterwards"],
+["Casino with virtual currency","stop","Do not proceed without written Rockstar or Cfx.re clarity","Chance mechanics for in-game currency are named in PLA \u00a73.1(2) [6][7]. Risk: platform enforcement and gambling harm","Not applicable until the legal and platform position is confirmed"]
+];
+var SOURCES=[
+"https://rplist.gg/is-gta-rp-dead","https://rplist.gg/gta-rp-in-numbers","https://vicehub.info/stats",
+"https://heroiclabs.com/blog/how-to-reduce-game-churn-rate-with-liveops-and-player-segmentation/",
+"https://appfollow.io/blog/mobile-game-retention?utm_source=apppages",
+"https://www.gameserverkings.com/knowledge-base/fivem/server-monetisation/",
+"https://moonetix.com/academy/monetization/monetize-fivem-server",
+"https://static.cfx.re/platform-license-agreement-10-sept-2026.pdf",
+"https://lloydmelnick.com/tag/reactivation/","https://www.smartico.ai/blog-post/player-reactivation-igaming",
+"https://www.vice-atlas.com/briefings/gta6-release-date-history/","https://pineriver.net/blog/gta-6-and-fivem",
+"https://www.rockstargames.com/newswire/article/17857581o753k1/introducing-nopixel-v",
+"https://oggo.gg/guides/fivem-gta-v-enhanced-early-access-what-changes","https://eastgate.host/gta-6-fivem-server/",
+"https://www.vdoesports.gg/news/fivem-retires-steam-web-api-keys-servers-need-build-38004-sv/",
+"https://support.cfx.re/hc/en-us/articles/18675101128220","https://space-node.net/blog/fivem-server-list-guide-2026",
+"https://www.hashpedia.org/hashtag/gta-rp-nopixel","https://coldhost.eu/en/blog/proc-hraci-odchazeji-ze-serveru",
+"https://syscraft.dev/getting-players/","https://fivem-upvotes.com/blog/fivem-server-relaunch-guide",
+"http://fivem-upvotes.com/answers/how-to-reduce-fivem-player-churn","https://ar5iv.labs.arxiv.org/html/1702.08005",
+"https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4606486","https://moonetix.com/academy/monetization/virtual-economy-design",
+"https://n3xt-agency.com/insights/how-to-grow-a-discord-server/","https://about.iftas.org/2026/01/21/behind-the-numbers-who-moderates-the-social-web/",
+"https://www.qualtrics.com/en-gb/articles/strategy-research/survey-bias/?rid=ip&prevsite=en&newsite=uk&geo=DE&geomatch=uk",
+"https://www.gta5modsconvertor.com/guides/are-gta5-mods-cars-allowed-on-fivem","https://www.openloyalty.io/insider/gamification-increases-engagement"
+];
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+document.getElementById("hypList").innerHTML=HYP.map(function(h){
+ return '<article class="hyp" data-conf="'+h[2]+'"><div class="rank">'+h[0]+'</div><div><h3>'+esc(h[1])+'<span class="conf '+h[2]+'">'+esc(h[3])+'</span></h3>'+
+ '<div class="test"><div class="yes"><b>Confirm if</b>'+esc(h[4])+'</div><div class="no"><b>Refute if</b>'+esc(h[5])+'</div></div></div></article>';
+}).join("");
+document.getElementById("propList").innerHTML=PROP.map(function(p){
+ return '<article class="rowcard" data-impact="'+p[1]+'"><h3>'+esc(p[0])+'</h3><p><strong class="impact-'+p[1]+'">Likely impact: '+esc(p[2])+'.</strong> '+esc(p[3])+'.</p>'+
+ '<div class="meta"><span>Metric it must move: '+esc(p[4])+'</span></div></article>';
+}).join("");
+document.getElementById("sourceList").innerHTML=SOURCES.map(function(u){
+ var host=u.replace(/^https?:\/\//,"").split("/")[0];
+ return '<li><a href="'+u+'" target="_blank" rel="noopener">'+host+'</a><br><span style="color:var(--muted)">'+esc(u)+'</span></li>';
+}).join("");
+function wire(attr,sel,key){
+ document.querySelectorAll("["+attr+"]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+   document.querySelectorAll("["+attr+"]").forEach(function(b){b.setAttribute("aria-pressed","false")});
+   btn.setAttribute("aria-pressed","true");
+   var v=btn.getAttribute(attr);
+   document.querySelectorAll(sel).forEach(function(el){
+     el.hidden = !(v==="all" || el.getAttribute(key)===v);
+   });
+  });
+ });
+}
+wire("data-filter","#hypList .hyp","data-conf");
+wire("data-pfilter","#propList .rowcard","data-impact");
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  var text=document.getElementById(btn.getAttribute("data-copy")).innerText;
+  var done=function(){var old=btn.textContent;btn.textContent="Copied ✓";setTimeout(function(){btn.textContent=old},1800)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else{fallback()}
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){btn.textContent="Select the text to copy"}ta.remove()}
+ });
+});
+</script>
+</body>
+</html>

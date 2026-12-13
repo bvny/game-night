@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LADO Secrets · Burrito Gang</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#C8321F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>
+  // same light/dark setting as the main site
+  (function () { var t; try { t = localStorage.getItem('bg:theme'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t); })();
+  document.write('<link rel="stylesheet" href="/css/style.css?v=' + Math.floor(Date.now() / 60000) + '">');
+</script>
+<style>
+  .lado-top .tag-lock{font:700 11px 'Space Mono';background:var(--red);color:#fff;padding:3px 8px;letter-spacing:.08em;text-transform:uppercase}
+  .lado-top .back{margin-left:auto;font-weight:700;text-decoration:none;padding:8px 12px;border-radius:10px;border:2px solid var(--edge);background:var(--paper);box-shadow:2px 2px 0 var(--shadow)}
+  .lado-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 20px;margin-bottom:14px}
+  .lado-head h1{font-size:clamp(30px,5vw,46px)}
+  .lado-head p{margin:0;color:var(--muted)}
+  .lado-tabs{display:flex;gap:4px;border-bottom:3px solid var(--edge);margin-bottom:18px}
+  .lado-tabs button{display:flex;align-items:center;gap:8px;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-3px;padding:10px 16px 11px;font:700 15px Outfit;color:var(--muted);border-radius:10px 10px 0 0}
+  .lado-tabs button:hover{color:var(--ink);background:var(--paper)}
+  .lado-tabs button.on{color:var(--ink);border-bottom-color:var(--yellow)}
+  .lado-tabs small{font:700 11px 'Space Mono';color:var(--muted)}
+  .research-frame{display:block;width:100%;height:calc(100vh - 250px);min-height:520px;border:3px solid var(--edge);border-radius:var(--r);box-shadow:4px 4px 0 var(--shadow);background:var(--bg)}
+  .lado-msg{padding:40px 24px;text-align:center;border:3px dashed var(--line);border-radius:var(--r);color:var(--muted)}
+  .lado-msg h2{color:var(--ink);margin-bottom:10px}
+  .lado-msg .btn{margin-top:16px;display:inline-block;text-decoration:none}
+
+  /* chat */
+  .chat-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+  .chat-bar input{flex:1;min-width:220px;max-width:380px;padding:9px 12px;border:2px solid var(--edge);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit}
+  .chat-bar .hint{margin:0;font-size:13px}
+  .people{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .people button{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border:2px solid var(--edge);border-radius:999px;background:var(--paper);font:600 13px Outfit;color:var(--ink)}
+  .people button.off{opacity:.4}
+  .people button small{font:700 11px 'Space Mono';color:var(--muted)}
+  html,body{overflow-x:hidden}
+  .chat{overflow:hidden;background:var(--card);border:3px solid var(--edge);border-radius:var(--r);box-shadow:4px 4px 0 var(--shadow);padding:6px 0 14px}
+  .cday{display:flex;align-items:center;gap:12px;margin:18px 18px 6px;font:700 11px 'Space Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .cday::before,.cday::after{content:'';flex:1;height:2px;background:var(--line)}
+  .cgroup{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:8px 18px}
+  .cgroup:hover{background:var(--paper)}
+  .cgroup>div{min-width:0}
+  .cav{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 15px Outfit;border:2px solid var(--edge)}
+  .chead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .chead b{font-weight:800}
+  .chead time{font:11px 'Space Mono';color:var(--muted)}
+  .cmsg{margin-top:2px;line-height:1.45;overflow-wrap:anywhere}
+  .cmsg + .cmsg{margin-top:6px}
+  .cmsg code{font:13px 'Space Mono';background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:0 4px}
+  .cmsg pre{font:13px 'Space Mono';background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;white-space:pre-wrap;margin:6px 0}
+  .cmsg blockquote{margin:4px 0;padding-left:10px;border-left:4px solid var(--line);color:var(--muted)}
+  .cmsg a{color:var(--red)}
+  .cmsg .mention{background:var(--blue-soft);color:var(--blurple);font-weight:700;border-radius:4px;padding:0 3px}
+  .cmsg .spoiler{background:var(--ink);color:transparent;border-radius:4px;cursor:pointer}.cmsg .spoiler.show{background:var(--paper);color:inherit}
+  .cmsg .ed{font-size:11px;color:var(--muted);margin-left:4px}
+  .creply{font-size:13px;color:var(--muted);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .creply b{color:var(--ink);font-weight:700}
+  .csys{font-style:italic;color:var(--muted)}
+  .catt{display:inline-flex;gap:6px;align-items:center;margin:6px 8px 0 0;padding:4px 10px;border:2px solid var(--line);border-radius:8px;font-size:13px;text-decoration:none}
+  .cemb{margin-top:6px;border-left:4px solid var(--yellow);background:var(--paper);border-radius:6px;padding:6px 10px;font-size:13.5px;max-width:520px}
+  .cemb b{display:block}
+  .creact{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .creact span{font-size:12.5px;border:1.5px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--paper)}
+  mark{background:var(--yellow);color:#24160F;border-radius:3px;padding:0 1px}
+  .tolatest{position:fixed;right:22px;bottom:22px;z-index:5}
+  @media (max-width:600px){ .lado-top .brand>span:nth-child(2){display:none} .cgroup{grid-template-columns:34px 1fr;padding:8px 10px} .cav{width:32px;height:32px;font-size:12px} .research-frame{height:calc(100vh - 220px)} .lado-top .back span{display:none} }
+</style>
+</head>
+<body>
+<header class="top lado-top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" title="Back to Game Night">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="6" fill="#F2B532" stroke="#24160F" stroke-width="2"/><path d="M7 9v6M11 8v8M15 9v6" stroke="#C8321F" stroke-width="2"/></svg>
+      <span>BURRITO GANG</span><span class="tag-lock">🔒 LADO Secrets</span>
+    </a>
+    <a class="back" href="/">← <span>Back to </span>Game Night</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="lado-head"><h1>LADO Secrets</h1><p>LADOJRP playerbase research and the Development Chat.</p></div>
+  <div id="app"><div class="lado-msg">Loading…</div></div>
+</main>
+
+<footer>burrito gang · <a href="/">back to game night</a></footer>
+
+<script>
+(async () => {
+  const $ = s => document.querySelector(s);
+  const app = $('#app');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const gate = (title, text) => { app.innerHTML = `<div class="lado-msg"><h2>${title}</h2><p>${text}</p></div>`; };
+
+  // Public page: plain files from the repo, no login needed
+  const v = Math.floor(Date.now() / 60000);
+  let research, chat;
+  try {
+    [research, chat] = await Promise.all([
+      fetch(`research.html?v=${v}`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }),
+      fetch(`chat.json?v=${v}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    ]);
+  } catch (e) { console.error(e); return gate('Couldn’t load the files', 'Refresh to try again.'); }
+
+  // 3. Render
+  const theme = document.documentElement.getAttribute('data-theme') || 'light';
+  const msgs = chat.messages;
+  const counts = {}; msgs.forEach(m => { if (m.a) counts[m.a.name] = (counts[m.a.name] || 0) + 1; });
+  const people = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  const PAL = ['#C8321F', '#3E8E5A', '#5865F2', '#B8741A', '#7A3E9D', '#1F7A8C', '#A23B72', '#4A6B2A', '#C2571A', '#2E5E8C', '#8C2E2E', '#5C5C1F'];
+  const colorOf = n => PAL[[...n].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % PAL.length];
+  const initials = n => (n.replace(/[^\p{L}\p{N} ]/gu, '').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2) || '?').toUpperCase();
+  const fmtDay = ts => new Date(ts).toLocaleDateString('en-IE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const fmtTime = ts => new Date(ts).toLocaleTimeString('en-IE', { hour: '2-digit', minute: '2-digit' });
+  const st = { tab: location.hash === '#chat' ? 'chat' : 'research', q: '', off: new Set() };
+
+  function shell() {
+    app.innerHTML = `<nav class="lado-tabs">
+        <button data-tab="research" class="${st.tab === 'research' ? 'on' : ''}">📊 Playerbase research</button>
+        <button data-tab="chat" class="${st.tab === 'chat' ? 'on' : ''}">💬 ${esc(chat.title.replace(/^Direct Messages\s*-\s*/i, ''))} <small>${msgs.length}</small></button>
+      </nav><div id="pane"></div>`;
+    st.tab === 'research' ? showResearch() : showChat();
+  }
+  function showResearch() {
+    const fr = document.createElement('iframe');
+    fr.className = 'research-frame';
+    fr.title = 'LADOJRP Playerbase Research';
+    // sandboxed: the report's own buttons work, but it can't touch the site or anyone's login
+    fr.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
+    fr.setAttribute('referrerpolicy', 'no-referrer');
+    fr.srcdoc = research.replace(/<html([^>]*)>/i, `<html$1 data-theme="${theme}">`);
+    $('#pane').replaceChildren(fr);
+  }
+  function highlight(html, q) {
+    if (!q) return html;
+    const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    return html.split(/(<[^>]+>)/).map(part => part.startsWith('<') ? part : part.replace(re, '<mark>$1</mark>')).join('');
+  }
+  function showChat() {
+    $('#pane').innerHTML = `<div class="chat-bar"><input id="q" placeholder="Search the chat" value="${esc(st.q)}" autocomplete="off"><p class="hint" id="count"></p></div>
+      <div class="people">${people.map(p => `<button data-person="${esc(p)}" class="${st.off.has(p) ? 'off' : ''}"><span class="cav" style="width:24px;height:24px;font-size:10px;background:${colorOf(p)}">${esc(initials(p))}</span>${esc(p)} <small>${counts[p]}</small></button>`).join('')}</div>
+      <div class="chat" id="chat"></div><button class="btn tolatest" id="toLatest">↓ Latest</button>`;
+    drawChat();
+    $('#q').addEventListener('input', e => { st.q = e.target.value; drawChat(); });
+  }
+  function drawChat() {
+    const q = st.q.trim().toLowerCase();
+    const list = msgs.filter(m => (!m.a || !st.off.has(m.a.name)) && (!q || [m.c, m.sys, m.a && m.a.name, m.r && m.r.c, ...(m.e || []).map(e => e.t + ' ' + e.d)].join(' ').replace(/<[^>]+>/g, ' ').toLowerCase().includes(q)));
+    $('#count').textContent = q || st.off.size ? `${list.length} of ${msgs.length} messages` : `${msgs.length} messages · ${fmtDay(msgs[0].ts)} to ${fmtDay(msgs[msgs.length - 1].ts)}`;
+    let html = '', day = '', last = null;
+    for (const m of list) {
+      const d = fmtDay(m.ts);
+      if (d !== day) { html += (last ? '</div>' : '') + `<div class="cday">${d}</div>`; day = d; last = null; }
+      const who = m.a ? m.a.name : 'System';
+      const same = last && last.who === who && m.ts - last.ts < 7 * 60e3 && !m.r;
+      if (!same) {
+        html += (last ? '</div></div>' : '') + `<div class="cgroup"><span class="cav" style="background:${colorOf(who)}">${esc(initials(who))}</span><div>
+          <div class="chead"><b>${esc(who)}</b><time>${fmtTime(m.ts)}</time></div>`;
+      }
+      html += `<div class="cmsg">${m.r ? `<div class="creply">↪ <b>${esc(m.r.a)}</b> ${esc(m.r.c)}</div>` : ''}
+        ${m.sys ? `<span class="csys">${esc(m.sys)}</span>` : ''}${m.c ? highlight(m.c, st.q.trim()) : ''}${m.ed ? '<span class="ed">(edited)</span>' : ''}
+        ${(m.f || []).map(f => `<a class="catt" href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">📎 ${esc(f.n)}</a>`).join('')}
+        ${(m.e || []).map(e => e.t || e.d ? `<div class="cemb">${e.t ? `<b>${e.u ? `<a href="${esc(e.u)}" target="_blank" rel="noopener noreferrer">${esc(e.t)}</a>` : esc(e.t)}</b>` : ''}${esc(e.d)}</div>` : '').join('')}
+        ${(m.x || []).length ? `<div class="creact">${m.x.map(x => `<span>${esc(x.e || '👍')} ${esc(x.n)}</span>`).join('')}</div>` : ''}</div>`;
+      last = { who, ts: m.ts };
+    }
+    if (last) html += '</div></div>';
+    $('#chat').innerHTML = html || '<div class="lado-msg" style="margin:14px;border:0">Nothing matches.</div>';
+  }
+  app.addEventListener('click', e => {
+    const t = e.target.closest('[data-tab]'); if (t) { st.tab = t.dataset.tab; history.replaceState(null, '', st.tab === 'chat' ? '#chat' : location.pathname); shell(); return; }
+    const p = e.target.closest('[data-person]'); if (p) { const n = p.dataset.person; st.off.has(n) ? st.off.delete(n) : st.off.add(n); p.classList.toggle('off'); drawChat(); return; }
+    const sp = e.target.closest('.spoiler'); if (sp) { sp.classList.toggle('show'); return; }
+    if (e.target.id === 'toLatest') window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  });
+  shell();
+})();
+</script>
+</body>
+</html>
