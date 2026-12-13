@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-
+<link rel="icon" href="data:,">
 <title>LADOJRP Playerbase Research</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -137,46 +137,6 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin
 .legend b{color:var(--ink)}
 [hidden]{display:none!important}
 </style>
-
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style id="bg-restyle">
-:root,:root[data-theme]{--bg:#F3E6CF!important;--surface:#FFFFFF!important;--surface2:#FBF4E6!important;--ink:#24160F!important;--muted:#7A6656!important;
-  --line:#E2D2B6!important;--purple:#24160F!important;--purple2:#3A2619!important;--orange:#C8321F!important;--coral:#C8321F!important;--gold:#F2B532!important;
-  --good:#3E8E5A!important;--warn:#9A6200!important;--bad:#C8321F!important;--chip:#FFF3D6!important;--shadow:4px 4px 0 #24160F!important;color-scheme:light}
-:root[data-theme="dark"]{--bg:#1F1713!important;--surface:#352820!important;--surface2:#2B201A!important;--ink:#F1E4CC!important;--muted:#B9A189!important;
-  --line:#4A382C!important;--purple:#120C09!important;--purple2:#2B201A!important;--orange:#E0533B!important;--coral:#E0533B!important;--chip:#3D2C17!important;
-  --good:#4FA86E!important;--warn:#F2B532!important;--bad:#E0533B!important;--shadow:4px 4px 0 #0A0604!important;color-scheme:dark}
-body{font-family:'Outfit',system-ui,sans-serif!important;font-size:16.5px}
-h1,h2,h3,summary,.stat .num,.sum-item::before{font-family:'Archivo Black',system-ui,sans-serif!important;font-weight:400!important;letter-spacing:-.01em}
-.eyebrow,.kicker,.tag,.src,.bar-val,.hyp .rank,.phase .when,.mech .tag,code{font-family:'Space Mono',monospace!important}
-.hero{background:#24160F!important;border-bottom:0}
-.hero h1 em{color:#F2B532!important}
-.sunset{height:14px!important;background:repeating-linear-gradient(90deg,#C8321F 0 44px,#F2B532 44px 88px)!important}
-nav.toc{background:var(--bg)!important;backdrop-filter:none!important;border-bottom:3px solid var(--ink)!important}
-nav.toc a{border:2px solid transparent}
-nav.toc a:hover{background:var(--surface2)!important;border-color:var(--ink)}
-.card,.stat,.sum-item,.hyp,.rowcard,details,.phase,.metrics span{border:3px solid var(--ink)!important;border-radius:14px!important;box-shadow:var(--shadow)!important}
-:root[data-theme="dark"] .card,:root[data-theme="dark"] .stat,:root[data-theme="dark"] .sum-item,:root[data-theme="dark"] .hyp,:root[data-theme="dark"] .rowcard,:root[data-theme="dark"] details,:root[data-theme="dark"] .phase,:root[data-theme="dark"] .metrics span{border-color:#0F0A07!important}
-.sum-item::before{background:#24160F!important;color:#F2B532!important;border-radius:10px!important}
-.verdict{border-left:10px solid #F2B532!important}
-.alert{background:#4B241D!important;border:3px solid #C8321F!important;box-shadow:4px 4px 0 #24160F;border-radius:14px!important}
-.bar-track{border:2px solid var(--ink);height:18px!important}
-.bar-fill{background:repeating-linear-gradient(45deg,#F2B532 0 10px,#E3A11F 10px 20px)!important}
-.filters button{border:2px solid var(--ink)!important;font-family:'Outfit'!important;font-weight:700!important}
-.filters button[aria-pressed="true"]{background:var(--ink)!important;color:var(--bg)!important}
-.conf.high{background:#F8D9D3!important;color:#7a1f10!important}.conf.medhigh{background:#FFF3D6!important;color:#7a5200!important}
-:root[data-theme="dark"] .conf.high{background:#4B241D!important;color:#FFB4A3!important}:root[data-theme="dark"] .conf.medhigh{background:#3D2C17!important;color:#F2B532!important}
-.draft{background:#24160F!important;border:3px solid #24160F;box-shadow:4px 4px 0 #C8321F}
-.copy{background:#C8321F!important;border:2px solid #F3E6CF!important;font-family:'Outfit'!important}
-a{color:var(--orange)!important}
-.hero .pill{border-color:rgba(243,230,207,.35)!important}
-</style>
-<script>
-// links to other sites open in a new tab; # links scroll inside this page
-document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
-  if(h&&h.charAt(0)==='#'){e.preventDefault();var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView({behavior:'smooth'});}
-  else if(h&&/^https?:/.test(h)){a.target='_blank';a.rel='noopener noreferrer';}});
-</script>
 </head>
 <body>
 <header class="hero">
